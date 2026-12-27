@@ -9,39 +9,42 @@ import java.util.stream.Stream;
 
 public class General {
 
+    // create a folder on the given *path*
     public void createDir(String path) {
-        Path testFolderPath = Paths.get(path);
+        Path folderPath = Paths.get(path);
 
-        if (Files.isDirectory(testFolderPath)) {
-            System.out.println("The folder exists.");
-        } else {
-            System.out.println("The folder does not exist, hence, creating the folder "+path);
-            Path singleFolder = Paths.get(path);
-            try{
-                Files.createDirectories(singleFolder);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
+        try{
+            Files.createDirectories(folderPath);
+            System.out.println("[LOG : Created the directory: " + folderPath + "]");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+        
     }
-
+    // create a file on the given *path*
     public void createFile(String path){
-        Path pathToCreateTo = Paths.get(path);
+        Path filePath = Paths.get(path);
 
         try {
-            // Create the empty file
-            Files.createFile(pathToCreateTo);
-            System.out.println("File created successfully!");
+            Files.createFile(filePath);
+            System.out.println("[LOG : Created the file: " + filePath + "]");
         } catch (IOException e) {
-            System.out.println("An error occurred or file already exists: " + e.getMessage());
+            throw new RuntimeException(e);    
         }
     }
-    public void createInitFilesAndFolders(String path) {
+
+    // create init files and directory on the call of argument *init*
+    public void createInitFilesAndFolders() {
+        createDir(".jGit");
         createDir(".jGit/objects");
         createFile(".jGit/.jGitignore");
         createFile(".jGit/.addedFiles");
         createFile(".jGit/.branchInfo");
     }
+
+
+    
+    
 
     public void writeInfileAppend(String path, String content) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(path, true))) {

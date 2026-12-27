@@ -24,6 +24,7 @@ public class IgnoreArgument {
         General gen = new General();
         for (String s: files) {
             gen.writeInfileAppend(".jGit/.jGitignore", s);
+            System.out.println("[LOG: added "+s+" to the .jGitignore]");
         }
     }
 }

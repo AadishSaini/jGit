@@ -51,7 +51,9 @@ public class AddFile {
             
             // create the file and add content in the blob file
             if (!Files.exists(Paths.get(blobFilePath))){
-                gen.createDir(blobFileDir);
+                try{
+                    gen.createDir(blobFileDir);
+                } catch (IOException e){ throw new RuntimeException(e);}
                 try {
                     Files.writeString(
                         Paths.get(blobFilePath),

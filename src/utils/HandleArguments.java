@@ -31,6 +31,10 @@ public class HandleArguments {
                 TreeCreation tree = new TreeCreation();
                 break;
 
+            case "commit": 
+                Commit commit = new Commit();
+                break;
+                
             case "update":
                 UpdateTree uTree = new UpdateTree();
                 break;

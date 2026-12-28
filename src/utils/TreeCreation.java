@@ -10,6 +10,7 @@ import java.util.Comparator;
 
 public class TreeCreation {
     General gen = new General();
+    private String rootHash;
 
     public TreeCreation() {
         String[] files = getFiles();
@@ -50,8 +51,13 @@ public class TreeCreation {
         CreateDirHashesFromTrees(root);
         
         System.out.println();
+        this.rootHash = root.hash;
         printTree(root);
 
+    }
+
+    public String getRootHash(){
+        return rootHash;
     }
 
     public void getDirHashAndStore(TreeNode node, List<TreeNode> files){
@@ -67,9 +73,9 @@ public class TreeCreation {
             textToConvert+= fileNode.hash;
             textToConvert+= " ";
             textToConvert+= fileNode.name;
-            textToConvert+= "\0";
+            textToConvert+= "\n";
         }
-
+        System.out.println(textToConvert);
         String hashVal = ToSHA1.SHA1(
             "tree "+ textToConvert.length()+"\0"+textToConvert
         );
@@ -82,7 +88,11 @@ public class TreeCreation {
         
         // create the file and add content in the blob file
         if (!Files.exists(Paths.get(treeObjFilePath))){
-            gen.createDir(treeObjDir);
+            try {
+                gen.createDir(treeObjDir);
+            } catch (IOException e){
+                throw new RuntimeException(e);
+            }
             try {
                 Files.writeString(
                     Paths.get(treeObjFilePath),

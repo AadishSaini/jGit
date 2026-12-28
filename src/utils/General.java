@@ -6,40 +6,38 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.stream.Stream;
+import java.io.IOException;
 
 public class General {
 
     // create a folder on the given *path*
-    public void createDir(String path) {
+    public void createDir(String path) throws IOException{
         Path folderPath = Paths.get(path);
-
-        try{
-            Files.createDirectories(folderPath);
-            System.out.println("[LOG : Created the directory: " + folderPath + "]");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        Files.createDirectories(folderPath);
+        System.out.println("[LOG : Created the directory: " + folderPath + "]");
         
     }
     // create a file on the given *path*
-    public void createFile(String path){
+    public void createFile(String path) throws IOException{
         Path filePath = Paths.get(path);
-
-        try {
-            Files.createFile(filePath);
-            System.out.println("[LOG : Created the file: " + filePath + "]");
-        } catch (IOException e) {
-            throw new RuntimeException(e);    
-        }
+        Files.createFile(filePath);
+        System.out.println("[LOG : Created the file: " + filePath + "]");
     }
 
     // create init files and directory on the call of argument *init*
     public void createInitFilesAndFolders() {
-        createDir(".jGit");
-        createDir(".jGit/objects");
-        createFile(".jGit/.jGitignore");
-        createFile(".jGit/.addedFiles");
-        createFile(".jGit/.branchInfo");
+        try {
+            createDir(".jGit");
+            createDir(".jGit/objects");
+            createDir(".jGit/ref");
+            createFile(".jGit/ref/head");
+            createFile(".jGit/.jGitignore");
+            createFile(".jGit/.addedFiles");
+            createFile(".jGit/.branchInfo");
+        } 
+        catch (IOException e) {
+            System.err.println("jGit initialization failed: " + e.getMessage());
+        }
     }
 
 
